@@ -3,7 +3,7 @@ import {
   UpstreamDtoSchema,
   type GatewayRouteDto,
   type UpstreamDto,
-} from "@/schema/gateway.schema";
+} from "@/schema";
 
 export const mockRouteDtos: GatewayRouteDto[] = [
   {

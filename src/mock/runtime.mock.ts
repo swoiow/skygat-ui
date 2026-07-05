@@ -9,7 +9,7 @@ import {
   type PendingChange,
   type ValidateResult,
   type RuntimeLog,
-} from "@/schema/gateway.schema";
+} from "@/schema";
 
 export const mockRuntimeInfo: RuntimeInfo = {
   status: "running",

@@ -30,4 +30,4 @@ export type {
   VisitorEvent,
   VisitorSummary,
   TrendPoint,
-} from "@/schema/gateway.schema";
+} from "@/schema";

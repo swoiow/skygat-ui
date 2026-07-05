@@ -4,7 +4,7 @@ import AppCard from "@/components/common/AppCard.vue";
 import AppTable from "@/components/common/AppTable.vue";
 import AppBadge from "@/components/common/AppBadge.vue";
 import { getVisitorSummary, getVisitorEvents } from "@/api/visitors.api";
-import type { VisitorSummary, VisitorEvent } from "@/schema/gateway.schema";
+import type { VisitorSummary, VisitorEvent } from "@/schema";
 import { formatNumber } from "@/utils/format";
 import { Users, Globe, TrendingUp, AlertTriangle } from "lucide-vue-next";
 

@@ -5,7 +5,7 @@ import {
   type VisitorEvent,
   type VisitorSummary,
   type TrendPoint,
-} from "@/schema/gateway.schema";
+} from "@/schema";
 
 export const mockVisitorSummary: VisitorSummary = {
   requests_total: 128493,

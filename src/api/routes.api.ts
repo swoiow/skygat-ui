@@ -1,7 +1,7 @@
 import { http } from "./client";
 import { mockRouteDtos } from "@/mock/gateway.mock";
 import { routeDtoToModel, routesToUrlMap } from "@/schema/gateway.mapper";
-import type { GatewayRoute, UrlMap } from "@/schema/gateway.schema";
+import type { GatewayRoute, UrlMap } from "@/schema";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 

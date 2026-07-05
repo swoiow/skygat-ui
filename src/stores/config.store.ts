@@ -6,7 +6,7 @@ import type {
   PendingChange,
   ValidateResult,
   RuntimeLog,
-} from "@/schema/gateway.schema";
+} from "@/schema";
 import * as runtimeApi from "@/api/runtime.api";
 
 export const useConfigStore = defineStore("config", () => {

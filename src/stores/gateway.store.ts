@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
-import type { GatewayRoute, UrlMap } from "@/schema/gateway.schema";
-import type { Upstream } from "@/schema/gateway.schema";
+import type { GatewayRoute, UrlMap, Upstream } from "@/schema";
 import * as routesApi from "@/api/routes.api";
 import * as upstreamsApi from "@/api/upstreams.api";
 import { routesToUrlMap } from "@/schema/gateway.mapper";

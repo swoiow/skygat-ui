@@ -1,7 +1,7 @@
 import { http } from "./client";
 import { mockUpstreamDtos } from "@/mock/gateway.mock";
 import { upstreamDtoToModel } from "@/schema/gateway.mapper";
-import type { Upstream } from "@/schema/gateway.schema";
+import type { Upstream } from "@/schema";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 

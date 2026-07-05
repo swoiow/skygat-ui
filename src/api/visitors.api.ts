@@ -4,7 +4,7 @@ import {
   generateMockTrend,
   generateMockVisitorEvents,
 } from "@/mock/visitors.mock";
-import type { VisitorSummary, TrendPoint, VisitorEvent } from "@/schema/gateway.schema";
+import type { VisitorSummary, TrendPoint, VisitorEvent } from "@/schema";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 

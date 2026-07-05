@@ -11,7 +11,7 @@ import {
   type PathRule,
   type HostRule,
   type RouteFormModel,
-} from "@/schema/gateway.schema";
+} from "@/schema";
 
 // =============================================================================
 // DTO -> Domain Model Mappers

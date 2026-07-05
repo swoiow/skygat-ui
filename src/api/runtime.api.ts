@@ -12,7 +12,7 @@ import type {
   PendingChange,
   ValidateResult,
   RuntimeLog,
-} from "@/schema/gateway.schema";
+} from "@/schema";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 
