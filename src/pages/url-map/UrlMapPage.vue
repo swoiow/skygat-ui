@@ -4,7 +4,6 @@ import { useGatewayStore } from "@/stores/gateway.store";
 import AppCard from "@/components/common/AppCard.vue";
 import AppBadge from "@/components/common/AppBadge.vue";
 import ProtocolChips from "@/components/gateway/ProtocolChips.vue";
-import PolicyBadges from "@/components/gateway/PolicyBadges.vue";
 import StatusBadge from "@/components/gateway/StatusBadge.vue";
 import AppButton from "@/components/common/AppButton.vue";
 import { Plus, ChevronDown, ChevronRight } from "lucide-vue-next";
