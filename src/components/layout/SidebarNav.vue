@@ -62,7 +62,7 @@ const isActive = (path: string) => {
           v-for="item in navItems"
           :key="item.path"
           :to="item.path"
-          class="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors"
+          class="nav-item"
           :class="
             isActive(item.path)
               ? 'bg-slate-100 font-medium text-slate-900'
@@ -74,14 +74,14 @@ const isActive = (path: string) => {
         </router-link>
       </div>
 
-      <div class="mx-3 my-3 border-t border-slate-100" />
+      <div class="divider mx-3" />
 
       <div class="space-y-0.5 px-2">
         <router-link
           v-for="item in secondaryItems"
           :key="item.path"
           :to="item.path"
-          class="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors"
+          class="nav-item"
           :class="
             isActive(item.path)
               ? 'bg-slate-100 font-medium text-slate-900'
