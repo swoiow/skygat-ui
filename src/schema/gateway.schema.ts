@@ -1,39 +1,20 @@
-import { z } from 'zod'
+import { z } from "zod";
 
 // =============================================================================
 // Gateway Protocol & Match Types
 // =============================================================================
 
-export const GatewayProtocolSchema = z.enum([
-  'http1',
-  'h2',
-  'h3',
-  'grpc',
-  'tcp',
-  'udp',
-  'file',
-])
-export type GatewayProtocol = z.infer<typeof GatewayProtocolSchema>
+export const GatewayProtocolSchema = z.enum(["http1", "h2", "h3", "grpc", "tcp", "udp", "file"]);
+export type GatewayProtocol = z.infer<typeof GatewayProtocolSchema>;
 
-export const MatchTypeSchema = z.enum(['exact', 'prefix', 'regex'])
-export type MatchType = z.infer<typeof MatchTypeSchema>
+export const MatchTypeSchema = z.enum(["exact", "prefix", "regex"]);
+export type MatchType = z.infer<typeof MatchTypeSchema>;
 
-export const RouteActionTypeSchema = z.enum([
-  'upstream',
-  'response',
-  'redirect',
-  'file',
-  'deny',
-])
-export type RouteActionType = z.infer<typeof RouteActionTypeSchema>
+export const RouteActionTypeSchema = z.enum(["upstream", "response", "redirect", "file", "deny"]);
+export type RouteActionType = z.infer<typeof RouteActionTypeSchema>;
 
-export const RewriteModeSchema = z.enum([
-  'keep',
-  'strip_prefix',
-  'replace_prefix',
-  'full_path',
-])
-export type RewriteMode = z.infer<typeof RewriteModeSchema>
+export const RewriteModeSchema = z.enum(["keep", "strip_prefix", "replace_prefix", "full_path"]);
+export type RewriteMode = z.infer<typeof RewriteModeSchema>;
 
 // =============================================================================
 // Security Policy Schema
@@ -50,23 +31,23 @@ export const SecurityPolicySchema = z.object({
     .optional(),
   source_restriction: z
     .object({
-      mode: z.enum(['allow', 'deny', 'disabled']),
+      mode: z.enum(["allow", "deny", "disabled"]),
       provider: z.string().optional(),
       cidrs: z.array(z.string()).optional(),
     })
     .optional(),
   bot_policy: z
     .object({
-      mode: z.enum(['disabled', 'challenge', 'block']),
+      mode: z.enum(["disabled", "challenge", "block"]),
     })
     .optional(),
   auth: z
     .object({
-      mode: z.enum(['none', 'basic', 'bearer', 'mtls']),
+      mode: z.enum(["none", "basic", "bearer", "mtls"]),
     })
     .optional(),
-})
-export type SecurityPolicy = z.infer<typeof SecurityPolicySchema>
+});
+export type SecurityPolicy = z.infer<typeof SecurityPolicySchema>;
 
 // =============================================================================
 // Gateway Route Schema (Domain Model)
@@ -78,27 +59,27 @@ export const GatewayRouteSchema = z.object({
   enabled: z.boolean(),
   priority: z.number().int().default(100),
   host: z.string().min(1),
-  protocols: z.array(GatewayProtocolSchema).default(['http1']),
+  protocols: z.array(GatewayProtocolSchema).default(["http1"]),
   match: z.object({
     type: MatchTypeSchema,
     path: z.string().min(1),
     methods: z.array(z.string()).default([]),
-    headers: z.record(z.string()).optional(),
-    query: z.record(z.string()).optional(),
+    headers: z.record(z.string(), z.string()).optional(),
+    query: z.record(z.string(), z.string()).optional(),
   }),
   rewrite: z
     .object({
       mode: RewriteModeSchema,
       prefix: z.string().optional(),
     })
-    .default({ mode: 'keep' }),
+    .default({ mode: "keep" }),
   action: z.object({
     type: RouteActionTypeSchema,
     upstream_ref: z.string().optional(),
     file_site_ref: z.string().optional(),
     response: z
       .object({
-        kind: z.enum(['text', 'json']),
+        kind: z.enum(["text", "json"]),
         status_code: z.number().int(),
         body: z.string(),
       })
@@ -124,8 +105,8 @@ export const GatewayRouteSchema = z.object({
     .default({ nodes: [] }),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
-})
-export type GatewayRoute = z.infer<typeof GatewayRouteSchema>
+});
+export type GatewayRoute = z.infer<typeof GatewayRouteSchema>;
 
 // =============================================================================
 // URL Map Schema
@@ -142,52 +123,40 @@ export const PathRuleSchema = z.object({
   policies: z.array(z.string()).default([]),
   enabled: z.boolean(),
   priority: z.number().int(),
-})
-export type PathRule = z.infer<typeof PathRuleSchema>
+});
+export type PathRule = z.infer<typeof PathRuleSchema>;
 
 export const HostRuleSchema = z.object({
   host: z.string(),
   routes: z.array(PathRuleSchema),
-})
-export type HostRule = z.infer<typeof HostRuleSchema>
+});
+export type HostRule = z.infer<typeof HostRuleSchema>;
 
 export const UrlMapSchema = z.object({
   hosts: z.array(HostRuleSchema),
-})
-export type UrlMap = z.infer<typeof UrlMapSchema>
+});
+export type UrlMap = z.infer<typeof UrlMapSchema>;
 
 // =============================================================================
 // Upstream Schema
 // =============================================================================
 
-export const UpstreamProtocolSchema = z.enum([
-  'http',
-  'https',
-  'grpc',
-  'grpcs',
-  'tcp',
-  'udp',
-])
-export type UpstreamProtocol = z.infer<typeof UpstreamProtocolSchema>
+export const UpstreamProtocolSchema = z.enum(["http", "https", "grpc", "grpcs", "tcp", "udp"]);
+export type UpstreamProtocol = z.infer<typeof UpstreamProtocolSchema>;
 
 export const UpstreamStrategySchema = z.enum([
-  'single',
-  'first_available',
-  'weighted',
-  'round_robin',
-])
-export type UpstreamStrategy = z.infer<typeof UpstreamStrategySchema>
+  "single",
+  "first_available",
+  "weighted",
+  "round_robin",
+]);
+export type UpstreamStrategy = z.infer<typeof UpstreamStrategySchema>;
 
-export const HealthCheckTypeSchema = z.enum(['http', 'tcp', 'grpc', 'none'])
-export type HealthCheckType = z.infer<typeof HealthCheckTypeSchema>
+export const HealthCheckTypeSchema = z.enum(["http", "tcp", "grpc", "none"]);
+export type HealthCheckType = z.infer<typeof HealthCheckTypeSchema>;
 
-export const ServerStatusSchema = z.enum([
-  'healthy',
-  'unhealthy',
-  'unknown',
-  'draining',
-])
-export type ServerStatus = z.infer<typeof ServerStatusSchema>
+export const ServerStatusSchema = z.enum(["healthy", "unhealthy", "unknown", "draining"]);
+export type ServerStatus = z.infer<typeof ServerStatusSchema>;
 
 export const HealthCheckSchema = z.object({
   type: HealthCheckTypeSchema,
@@ -197,8 +166,8 @@ export const HealthCheckSchema = z.object({
   unhealthy_threshold: z.number().int().optional(),
   path: z.string().optional(),
   expected_status: z.number().int().optional(),
-})
-export type HealthCheck = z.infer<typeof HealthCheckSchema>
+});
+export type HealthCheck = z.infer<typeof HealthCheckSchema>;
 
 export const UpstreamServerSchema = z.object({
   id: z.string().min(1),
@@ -206,17 +175,17 @@ export const UpstreamServerSchema = z.object({
   port: z.number().int().min(1).max(65535),
   weight: z.number().int().min(0).default(1),
   enabled: z.boolean(),
-  status: ServerStatusSchema.default('unknown'),
+  status: ServerStatusSchema.default("unknown"),
   last_check: z.string().optional(),
-})
-export type UpstreamServer = z.infer<typeof UpstreamServerSchema>
+});
+export type UpstreamServer = z.infer<typeof UpstreamServerSchema>;
 
 export const RouteRefSchema = z.object({
   route_id: z.string(),
   host: z.string(),
   path: z.string(),
-})
-export type RouteRef = z.infer<typeof RouteRefSchema>
+});
+export type RouteRef = z.infer<typeof RouteRefSchema>;
 
 export const UpstreamSchema = z.object({
   id: z.string().min(1),
@@ -236,20 +205,15 @@ export const UpstreamSchema = z.object({
     .optional(),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
-})
-export type Upstream = z.infer<typeof UpstreamSchema>
+});
+export type Upstream = z.infer<typeof UpstreamSchema>;
 
 // =============================================================================
 // Runtime Schema
 // =============================================================================
 
-export const RuntimeStatusSchema = z.enum([
-  'running',
-  'stopped',
-  'reloading',
-  'error',
-])
-export type RuntimeStatus = z.infer<typeof RuntimeStatusSchema>
+export const RuntimeStatusSchema = z.enum(["running", "stopped", "reloading", "error"]);
+export type RuntimeStatus = z.infer<typeof RuntimeStatusSchema>;
 
 export const RuntimeInfoSchema = z.object({
   status: RuntimeStatusSchema,
@@ -259,10 +223,10 @@ export const RuntimeInfoSchema = z.object({
   active_nodes: z.number().int(),
   config_version: z.string(),
   last_reload_at: z.string().optional(),
-  last_reload_status: z.enum(['success', 'failed']).optional(),
+  last_reload_status: z.enum(["success", "failed"]).optional(),
   error_message: z.string().optional(),
-})
-export type RuntimeInfo = z.infer<typeof RuntimeInfoSchema>
+});
+export type RuntimeInfo = z.infer<typeof RuntimeInfoSchema>;
 
 export const ConfigVersionSchema = z.object({
   id: z.string(),
@@ -270,20 +234,20 @@ export const ConfigVersionSchema = z.object({
   created_at: z.string(),
   created_by: z.string().optional(),
   description: z.string().optional(),
-  status: z.enum(['active', 'pending', 'rolled_back']),
+  status: z.enum(["active", "pending", "rolled_back"]),
   change_count: z.number().int().optional(),
-})
-export type ConfigVersion = z.infer<typeof ConfigVersionSchema>
+});
+export type ConfigVersion = z.infer<typeof ConfigVersionSchema>;
 
 export const PendingChangeSchema = z.object({
   id: z.string(),
-  kind: z.enum(['create', 'update', 'delete']),
-  entity_type: z.enum(['route', 'upstream', 'policy']),
+  kind: z.enum(["create", "update", "delete"]),
+  entity_type: z.enum(["route", "upstream", "policy"]),
   entity_id: z.string(),
   entity_name: z.string(),
   summary: z.string(),
-})
-export type PendingChange = z.infer<typeof PendingChangeSchema>
+});
+export type PendingChange = z.infer<typeof PendingChangeSchema>;
 
 export const ValidateResultSchema = z.object({
   valid: z.boolean(),
@@ -301,17 +265,17 @@ export const ValidateResultSchema = z.object({
       path: z.string().optional(),
     }),
   ),
-})
-export type ValidateResult = z.infer<typeof ValidateResultSchema>
+});
+export type ValidateResult = z.infer<typeof ValidateResultSchema>;
 
 export const RuntimeLogSchema = z.object({
   id: z.string(),
   timestamp: z.string(),
-  level: z.enum(['info', 'warn', 'error']),
+  level: z.enum(["info", "warn", "error"]),
   message: z.string(),
   source: z.string().optional(),
-})
-export type RuntimeLog = z.infer<typeof RuntimeLogSchema>
+});
+export type RuntimeLog = z.infer<typeof RuntimeLogSchema>;
 
 // =============================================================================
 // Visitor Schema
@@ -332,8 +296,8 @@ export const VisitorEventSchema = z.object({
   response_time_ms: z.number().int().optional(),
   upstream_name: z.string().optional(),
   error: z.string().optional(),
-})
-export type VisitorEvent = z.infer<typeof VisitorEventSchema>
+});
+export type VisitorEvent = z.infer<typeof VisitorEventSchema>;
 
 export const VisitorSummarySchema = z.object({
   requests_total: z.number().int(),
@@ -342,18 +306,18 @@ export const VisitorSummarySchema = z.object({
   p95_latency_ms: z.number().int(),
   top_paths: z.array(z.object({ path: z.string(), count: z.number().int() })),
   top_ip_hashes: z.array(z.object({ ip_hash: z.string(), count: z.number().int() })),
-  status_code_distribution: z.record(z.number().int()),
-  protocol_distribution: z.record(z.number().int()),
-})
-export type VisitorSummary = z.infer<typeof VisitorSummarySchema>
+  status_code_distribution: z.record(z.string(), z.number().int()),
+  protocol_distribution: z.record(z.string(), z.number().int()),
+});
+export type VisitorSummary = z.infer<typeof VisitorSummarySchema>;
 
 export const TrendPointSchema = z.object({
   timestamp: z.string(),
   requests: z.number().int(),
   unique_ips: z.number().int(),
   errors: z.number().int(),
-})
-export type TrendPoint = z.infer<typeof TrendPointSchema>
+});
+export type TrendPoint = z.infer<typeof TrendPointSchema>;
 
 // =============================================================================
 // API DTO Schemas (Raw API Response Structures)
@@ -370,8 +334,8 @@ export const GatewayRouteDtoSchema = z.object({
     type: z.string(),
     path: z.string(),
     methods: z.array(z.string()).optional(),
-    headers: z.record(z.string()).optional(),
-    query: z.record(z.string()).optional(),
+    headers: z.record(z.string(), z.string()).optional(),
+    query: z.record(z.string(), z.string()).optional(),
   }),
   action: z.object({
     type: z.string(),
@@ -411,8 +375,8 @@ export const GatewayRouteDtoSchema = z.object({
     .optional(),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
-})
-export type GatewayRouteDto = z.infer<typeof GatewayRouteDtoSchema>
+});
+export type GatewayRouteDto = z.infer<typeof GatewayRouteDtoSchema>;
 
 export const UpstreamDtoSchema = z.object({
   id: z.string(),
@@ -458,8 +422,8 @@ export const UpstreamDtoSchema = z.object({
     .optional(),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
-})
-export type UpstreamDto = z.infer<typeof UpstreamDtoSchema>
+});
+export type UpstreamDto = z.infer<typeof UpstreamDtoSchema>;
 
 // =============================================================================
 // Form Model Schemas
@@ -467,23 +431,23 @@ export type UpstreamDto = z.infer<typeof UpstreamDtoSchema>
 
 export const RouteFormModelSchema = z.object({
   id: z.string().optional(),
-  name: z.string().default(''),
+  name: z.string().default(""),
   enabled: z.boolean().default(true),
-  host: z.string().default(''),
+  host: z.string().default(""),
   priority: z.number().int().default(100),
-  matchType: MatchTypeSchema.default('prefix'),
-  path: z.string().default(''),
-  methodsText: z.string().default(''),
-  protocols: z.array(GatewayProtocolSchema).default(['http1']),
-  actionType: RouteActionTypeSchema.default('upstream'),
-  upstreamRef: z.string().default(''),
-  fileSiteRef: z.string().default(''),
-  rewriteMode: RewriteModeSchema.default('keep'),
-  rewritePrefix: z.string().default(''),
+  matchType: MatchTypeSchema.default("prefix"),
+  path: z.string().default(""),
+  methodsText: z.string().default(""),
+  protocols: z.array(GatewayProtocolSchema).default(["http1"]),
+  actionType: RouteActionTypeSchema.default("upstream"),
+  upstreamRef: z.string().default(""),
+  fileSiteRef: z.string().default(""),
+  rewriteMode: RewriteModeSchema.default("keep"),
+  rewritePrefix: z.string().default(""),
   rateLimitEnabled: z.boolean().default(false),
   rateLimitRate: z.number().int().default(1000),
   rateLimitBurst: z.number().int().default(200),
-  description: z.string().default(''),
-  tagsText: z.string().default(''),
-})
-export type RouteFormModel = z.infer<typeof RouteFormModelSchema>
+  description: z.string().default(""),
+  tagsText: z.string().default(""),
+});
+export type RouteFormModel = z.infer<typeof RouteFormModelSchema>;

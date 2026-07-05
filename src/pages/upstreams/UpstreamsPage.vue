@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useGatewayStore } from '@/stores/gateway.store'
-import AppCard from '@/components/common/AppCard.vue'
-import AppBadge from '@/components/common/AppBadge.vue'
-import StatusBadge from '@/components/gateway/StatusBadge.vue'
-import AppButton from '@/components/common/AppButton.vue'
-import AppTable from '@/components/common/AppTable.vue'
-import { Plus, Server, Trash2, Edit2 } from 'lucide-vue-next'
+import { computed } from "vue";
+import { useGatewayStore } from "@/stores/gateway.store";
+import AppCard from "@/components/common/AppCard.vue";
+import AppBadge from "@/components/common/AppBadge.vue";
+import StatusBadge from "@/components/gateway/StatusBadge.vue";
+import AppButton from "@/components/common/AppButton.vue";
+import AppTable from "@/components/common/AppTable.vue";
+import { Plus, Server, Trash2, Edit2 } from "lucide-vue-next";
 
-const gateway = useGatewayStore()
+const gateway = useGatewayStore();
 
 const tableData = computed(() =>
   gateway.upstreams.map((u) => ({
@@ -17,21 +17,21 @@ const tableData = computed(() =>
     protocol: u.protocol,
     strategy: u.strategy,
     targets: u.servers.length,
-    healthy: u.servers.filter((s) => s.status === 'healthy').length,
+    healthy: u.servers.filter((s) => s.status === "healthy").length,
     used_by: u.used_by?.length || 0,
-    updated_at: u.updated_at ? new Date(u.updated_at).toLocaleDateString() : '—',
+    updated_at: u.updated_at ? new Date(u.updated_at).toLocaleDateString() : "—",
   })),
-)
+);
 
 const columns = [
-  { key: 'name', label: 'Name' },
-  { key: 'protocol', label: 'Protocol', width: '90px' },
-  { key: 'strategy', label: 'Strategy', width: '110px' },
-  { key: 'targets', label: 'Targets', align: 'center' as const, width: '80px' },
-  { key: 'healthy', label: 'Healthy', align: 'center' as const, width: '80px' },
-  { key: 'used_by', label: 'Used By', align: 'center' as const, width: '80px' },
-  { key: 'updated_at', label: 'Updated', width: '100px' },
-]
+  { key: "name", label: "Name" },
+  { key: "protocol", label: "Protocol", width: "90px" },
+  { key: "strategy", label: "Strategy", width: "110px" },
+  { key: "targets", label: "Targets", align: "center" as const, width: "80px" },
+  { key: "healthy", label: "Healthy", align: "center" as const, width: "80px" },
+  { key: "used_by", label: "Used By", align: "center" as const, width: "80px" },
+  { key: "updated_at", label: "Updated", width: "100px" },
+];
 </script>
 
 <template>
@@ -47,10 +47,10 @@ const columns = [
       </AppButton>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
       <AppCard>
         <div class="flex items-center gap-3">
-          <div class="p-2 rounded-md bg-blue-50">
+          <div class="rounded-md bg-blue-50 p-2">
             <Server class="h-4 w-4 text-blue-600" />
           </div>
           <div>
@@ -61,23 +61,27 @@ const columns = [
       </AppCard>
       <AppCard>
         <div class="flex items-center gap-3">
-          <div class="p-2 rounded-md bg-green-50">
+          <div class="rounded-md bg-green-50 p-2">
             <Server class="h-4 w-4 text-green-600" />
           </div>
           <div>
             <p class="text-xs text-slate-500">Healthy</p>
-            <p class="text-lg font-semibold text-slate-900">{{ gateway.healthyUpstreams.length }}</p>
+            <p class="text-lg font-semibold text-slate-900">
+              {{ gateway.healthyUpstreams.length }}
+            </p>
           </div>
         </div>
       </AppCard>
       <AppCard>
         <div class="flex items-center gap-3">
-          <div class="p-2 rounded-md bg-red-50">
+          <div class="rounded-md bg-red-50 p-2">
             <Server class="h-4 w-4 text-red-600" />
           </div>
           <div>
             <p class="text-xs text-slate-500">Unhealthy</p>
-            <p class="text-lg font-semibold text-slate-900">{{ gateway.unhealthyUpstreams.length }}</p>
+            <p class="text-lg font-semibold text-slate-900">
+              {{ gateway.unhealthyUpstreams.length }}
+            </p>
           </div>
         </div>
       </AppCard>
@@ -103,14 +107,16 @@ const columns = [
           </span>
         </template>
         <template #cell:used_by="{ row }">
-          <AppBadge v-if="row.used_by > 0" variant="info" size="sm">{{ row.used_by }} routes</AppBadge>
+          <AppBadge v-if="row.used_by > 0" variant="info" size="sm"
+            >{{ row.used_by }} routes</AppBadge
+          >
           <span v-else class="text-xs text-slate-400">—</span>
         </template>
       </AppTable>
     </AppCard>
 
     <div v-for="upstream in gateway.upstreams" :key="upstream.id" class="card p-4">
-      <div class="flex items-center justify-between mb-3">
+      <div class="mb-3 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <h3 class="text-sm font-semibold text-slate-900">{{ upstream.name }}</h3>
           <AppBadge variant="protocol" size="sm">{{ upstream.protocol }}</AppBadge>
@@ -126,9 +132,9 @@ const columns = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
-          <p class="text-xs font-medium text-slate-500 mb-2">Target Servers</p>
+          <p class="mb-2 text-xs font-medium text-slate-500">Target Servers</p>
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-slate-200">
@@ -144,7 +150,15 @@ const columns = [
                 <td class="px-2 py-1 text-slate-700">{{ server.port }}</td>
                 <td class="px-2 py-1 text-slate-700">{{ server.weight || 1 }}</td>
                 <td class="px-2 py-1">
-                  <StatusBadge :status="server.status === 'healthy' ? 'healthy' : server.status === 'unhealthy' ? 'unhealthy' : 'unknown'" />
+                  <StatusBadge
+                    :status="
+                      server.status === 'healthy'
+                        ? 'healthy'
+                        : server.status === 'unhealthy'
+                          ? 'unhealthy'
+                          : 'unknown'
+                    "
+                  />
                 </td>
               </tr>
             </tbody>
@@ -152,12 +166,12 @@ const columns = [
         </div>
 
         <div v-if="upstream.used_by && upstream.used_by.length > 0">
-          <p class="text-xs font-medium text-slate-500 mb-2">Used By Routes</p>
+          <p class="mb-2 text-xs font-medium text-slate-500">Used By Routes</p>
           <div class="space-y-1">
             <div
               v-for="ref in upstream.used_by"
               :key="ref.route_id"
-              class="flex items-center gap-2 px-2 py-1 rounded bg-slate-50"
+              class="flex items-center gap-2 rounded bg-slate-50 px-2 py-1"
             >
               <span class="font-mono text-xs text-slate-700">{{ ref.host }}{{ ref.path }}</span>
             </div>

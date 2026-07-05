@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { X } from 'lucide-vue-next'
+import { X } from "lucide-vue-next";
 
 defineProps<{
-  open: boolean
-  title?: string
-  size?: 'sm' | 'md' | 'lg' | 'xl'
-}>()
+  open: boolean;
+  title?: string;
+  size?: "sm" | "md" | "lg" | "xl";
+}>();
 
 const emit = defineEmits<{
-  close: []
-}>()
+  close: [];
+}>();
 
 const sizeClasses = {
-  sm: 'max-w-sm',
-  md: 'max-w-md',
-  lg: 'max-w-lg',
-  xl: 'max-w-xl',
-}
+  sm: "max-w-sm",
+  md: "max-w-md",
+  lg: "max-w-lg",
+  xl: "max-w-xl",
+};
 </script>
 
 <template>
@@ -24,17 +24,26 @@ const sizeClasses = {
     <Transition name="modal">
       <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/30" @click="emit('close')" />
-        <div :class="['relative bg-white rounded-lg shadow-xl w-full', sizeClasses[size || 'md']]">
-          <div v-if="title || $slots.header" class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+        <div :class="['relative w-full rounded-lg bg-white shadow-xl', sizeClasses[size || 'md']]">
+          <div
+            v-if="title || $slots.header"
+            class="flex items-center justify-between border-b border-slate-200 px-4 py-3"
+          >
             <h2 class="text-sm font-semibold text-slate-900">{{ title }}</h2>
-            <button class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-600" @click="emit('close')">
+            <button
+              class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              @click="emit('close')"
+            >
               <X class="h-4 w-4" />
             </button>
           </div>
           <div class="p-4">
             <slot />
           </div>
-          <div v-if="$slots.footer" class="border-t border-slate-200 px-4 py-3 bg-slate-50 rounded-b-lg flex justify-end gap-2">
+          <div
+            v-if="$slots.footer"
+            class="flex justify-end gap-2 rounded-b-lg border-t border-slate-200 bg-slate-50 px-4 py-3"
+          >
             <slot name="footer" />
           </div>
         </div>

@@ -1,5 +1,5 @@
 // Re-export all mock data from the new modular mock directory
-export * from '@/mock'
+export * from "@/mock";
 
 // Re-export mapper functions for convenience
 export {
@@ -9,7 +9,7 @@ export {
   routesToUrlMap,
   modelToRouteForm,
   routeFormToModel,
-} from '@/schema/gateway.mapper'
+} from "@/schema/gateway.mapper";
 
 // Re-export schema types for convenience
 export type {
@@ -30,4 +30,4 @@ export type {
   VisitorEvent,
   VisitorSummary,
   TrendPoint,
-} from '@/schema/gateway.schema'
+} from "@/schema/gateway.schema";

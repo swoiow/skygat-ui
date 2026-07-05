@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AppCard from '@/components/common/AppCard.vue'
+import AppCard from "@/components/common/AppCard.vue";
 </script>
 
 <template>
@@ -11,11 +11,11 @@ import AppCard from '@/components/common/AppCard.vue'
     <AppCard title="General">
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Gateway Name</label>
+          <label class="mb-1 block text-xs font-medium text-slate-600">Gateway Name</label>
           <input class="input max-w-sm" value="sky-gat-prod" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Admin Email</label>
+          <label class="mb-1 block text-xs font-medium text-slate-600">Admin Email</label>
           <input class="input max-w-sm" type="email" placeholder="admin@example.com" />
         </div>
       </div>

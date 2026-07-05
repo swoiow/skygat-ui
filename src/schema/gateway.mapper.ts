@@ -2,8 +2,6 @@ import {
   GatewayRouteSchema,
   UpstreamSchema,
   UrlMapSchema,
-  GatewayRouteDtoSchema,
-  UpstreamDtoSchema,
   RouteFormModelSchema,
   type GatewayRoute,
   type GatewayRouteDto,
@@ -13,7 +11,7 @@ import {
   type PathRule,
   type HostRule,
   type RouteFormModel,
-} from '@/schema/gateway.schema'
+} from "@/schema/gateway.schema";
 
 // =============================================================================
 // DTO -> Domain Model Mappers
@@ -26,25 +24,25 @@ export function routeDtoToModel(dto: GatewayRouteDto): GatewayRoute {
     enabled: dto.enabled,
     priority: dto.priority ?? 100,
     host: dto.host,
-    protocols: dto.protocols ?? ['http1'],
+    protocols: dto.protocols ?? ["http1"],
     match: {
-      type: dto.match.type as GatewayRoute['match']['type'],
+      type: dto.match.type as GatewayRoute["match"]["type"],
       path: dto.match.path,
       methods: dto.match.methods ?? [],
       headers: dto.match.headers,
       query: dto.match.query,
     },
     rewrite: {
-      mode: (dto.rewrite?.mode ?? 'keep') as GatewayRoute['rewrite']['mode'],
+      mode: (dto.rewrite?.mode ?? "keep") as GatewayRoute["rewrite"]["mode"],
       prefix: dto.rewrite?.prefix,
     },
     action: {
-      type: dto.action.type as GatewayRoute['action']['type'],
+      type: dto.action.type as GatewayRoute["action"]["type"],
       upstream_ref: dto.action.upstream_ref,
       file_site_ref: dto.action.file_site_ref,
       response: dto.action.response
         ? {
-            kind: dto.action.response.kind as 'text' | 'json',
+            kind: dto.action.response.kind as "text" | "json",
             status_code: dto.action.response.status_code,
             body: dto.action.response.body,
           }
@@ -66,7 +64,7 @@ export function routeDtoToModel(dto: GatewayRouteDto): GatewayRoute {
     },
     created_at: dto.created_at,
     updated_at: dto.updated_at,
-  })
+  });
 }
 
 export function upstreamDtoToModel(dto: UpstreamDto): Upstream {
@@ -74,20 +72,20 @@ export function upstreamDtoToModel(dto: UpstreamDto): Upstream {
     id: dto.id,
     name: dto.name,
     description: dto.description,
-    protocol: dto.protocol as Upstream['protocol'],
-    strategy: dto.strategy as Upstream['strategy'],
+    protocol: dto.protocol as Upstream["protocol"],
+    strategy: dto.strategy as Upstream["strategy"],
     servers: dto.servers.map((s) => ({
       id: s.id,
       host: s.host,
       port: s.port,
       weight: s.weight ?? 1,
       enabled: s.enabled,
-      status: (s.status ?? 'unknown') as Upstream['servers'][0]['status'],
+      status: (s.status ?? "unknown") as Upstream["servers"][0]["status"],
       last_check: s.last_check,
     })),
     health_check: dto.health_check
       ? {
-          type: dto.health_check.type as NonNullable<Upstream['health_check']>['type'],
+          type: dto.health_check.type as NonNullable<Upstream["health_check"]>["type"],
           interval_seconds: dto.health_check.interval_seconds,
           timeout_seconds: dto.health_check.timeout_seconds,
           path: dto.health_check.path,
@@ -102,7 +100,7 @@ export function upstreamDtoToModel(dto: UpstreamDto): Upstream {
     metadata: dto.metadata,
     created_at: dto.created_at,
     updated_at: dto.updated_at,
-  })
+  });
 }
 
 // =============================================================================
@@ -156,7 +154,7 @@ export function routeModelToDto(model: GatewayRoute): GatewayRouteDto {
     },
     created_at: model.created_at,
     updated_at: model.updated_at,
-  }
+  };
 }
 
 // =============================================================================
@@ -164,17 +162,17 @@ export function routeModelToDto(model: GatewayRoute): GatewayRouteDto {
 // =============================================================================
 
 export function routesToUrlMap(routes: GatewayRoute[]): UrlMap {
-  const hostMap = new Map<string, PathRule[]>()
+  const hostMap = new Map<string, PathRule[]>();
   for (const route of routes) {
-    const policies: string[] = []
-    if (route.security?.rate_limit?.enabled) policies.push('rate-limit')
-    if (route.security?.bot_policy?.mode === 'challenge') policies.push('bot-challenge')
-    if (route.security?.bot_policy?.mode === 'block') policies.push('bot-block')
-    if (route.security?.auth?.mode === 'basic') policies.push('auth-basic')
-    if (route.security?.auth?.mode === 'bearer') policies.push('auth-bearer')
-    if (route.security?.auth?.mode === 'mtls') policies.push('auth-mtls')
-    if (route.security?.source_restriction?.mode === 'allow') policies.push('source-allow')
-    if (route.security?.source_restriction?.mode === 'deny') policies.push('source-deny')
+    const policies: string[] = [];
+    if (route.security?.rate_limit?.enabled) policies.push("rate-limit");
+    if (route.security?.bot_policy?.mode === "challenge") policies.push("bot-challenge");
+    if (route.security?.bot_policy?.mode === "block") policies.push("bot-block");
+    if (route.security?.auth?.mode === "basic") policies.push("auth-basic");
+    if (route.security?.auth?.mode === "bearer") policies.push("auth-bearer");
+    if (route.security?.auth?.mode === "mtls") policies.push("auth-mtls");
+    if (route.security?.source_restriction?.mode === "allow") policies.push("source-allow");
+    if (route.security?.source_restriction?.mode === "deny") policies.push("source-deny");
 
     const pathRule: PathRule = {
       route_id: route.id,
@@ -187,18 +185,18 @@ export function routesToUrlMap(routes: GatewayRoute[]): UrlMap {
       policies,
       enabled: route.enabled,
       priority: route.priority,
-    }
-    const list = hostMap.get(route.host) || []
-    list.push(pathRule)
-    hostMap.set(route.host, list)
+    };
+    const list = hostMap.get(route.host) || [];
+    list.push(pathRule);
+    hostMap.set(route.host, list);
   }
   const hosts: HostRule[] = Array.from(hostMap.entries())
     .map(([host, rs]) => ({
       host,
       routes: rs.sort((a, b) => b.priority - a.priority),
     }))
-    .sort((a, b) => a.host.localeCompare(b.host))
-  return UrlMapSchema.parse({ hosts })
+    .sort((a, b) => a.host.localeCompare(b.host));
+  return UrlMapSchema.parse({ hosts });
 }
 
 // =============================================================================
@@ -214,19 +212,19 @@ export function modelToRouteForm(model: GatewayRoute): RouteFormModel {
     priority: model.priority,
     matchType: model.match.type,
     path: model.match.path,
-    methodsText: model.match.methods.join(', '),
+    methodsText: model.match.methods.join(", "),
     protocols: model.protocols,
     actionType: model.action.type,
-    upstreamRef: model.action.upstream_ref ?? '',
-    fileSiteRef: model.action.file_site_ref ?? '',
+    upstreamRef: model.action.upstream_ref ?? "",
+    fileSiteRef: model.action.file_site_ref ?? "",
     rewriteMode: model.rewrite.mode,
-    rewritePrefix: model.rewrite.prefix ?? '',
+    rewritePrefix: model.rewrite.prefix ?? "",
     rateLimitEnabled: model.security?.rate_limit?.enabled ?? false,
     rateLimitRate: model.security?.rate_limit?.rate ?? 1000,
     rateLimitBurst: model.security?.rate_limit?.burst ?? 200,
-    description: model.meta.description ?? '',
-    tagsText: model.meta.tags.join(', '),
-  })
+    description: model.meta.description ?? "",
+    tagsText: model.meta.tags.join(", "),
+  });
 }
 
 export function routeFormToModel(form: RouteFormModel): GatewayRoute {
@@ -241,7 +239,7 @@ export function routeFormToModel(form: RouteFormModel): GatewayRoute {
       type: form.matchType,
       path: form.path,
       methods: form.methodsText
-        .split(',')
+        .split(",")
         .map((m) => m.trim())
         .filter(Boolean),
     },
@@ -264,12 +262,12 @@ export function routeFormToModel(form: RouteFormModel): GatewayRoute {
     meta: {
       description: form.description || undefined,
       tags: form.tagsText
-        .split(',')
+        .split(",")
         .map((t) => t.trim())
         .filter(Boolean),
     },
     scope: {
       nodes: [],
     },
-  })
+  });
 }

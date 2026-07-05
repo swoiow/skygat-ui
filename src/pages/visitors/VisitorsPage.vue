@@ -1,37 +1,37 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import AppCard from '@/components/common/AppCard.vue'
-import AppTable from '@/components/common/AppTable.vue'
-import AppBadge from '@/components/common/AppBadge.vue'
-import { getVisitorSummary, getVisitorEvents } from '@/api/visitors.api'
-import type { VisitorSummary, VisitorEvent } from '@/schema/gateway.schema'
-import { formatNumber } from '@/utils/format'
-import { Users, Globe, TrendingUp, AlertTriangle } from 'lucide-vue-next'
+import { ref, onMounted } from "vue";
+import AppCard from "@/components/common/AppCard.vue";
+import AppTable from "@/components/common/AppTable.vue";
+import AppBadge from "@/components/common/AppBadge.vue";
+import { getVisitorSummary, getVisitorEvents } from "@/api/visitors.api";
+import type { VisitorSummary, VisitorEvent } from "@/schema/gateway.schema";
+import { formatNumber } from "@/utils/format";
+import { Users, Globe, TrendingUp, AlertTriangle } from "lucide-vue-next";
 
-const summary = ref<VisitorSummary | null>(null)
-const events = ref<VisitorEvent[]>([])
-const loading = ref(true)
+const summary = ref<VisitorSummary | null>(null);
+const events = ref<VisitorEvent[]>([]);
+const loading = ref(true);
 
 onMounted(async () => {
   try {
-    const [s, e] = await Promise.all([getVisitorSummary(), getVisitorEvents()])
-    summary.value = s
-    events.value = e
+    const [s, e] = await Promise.all([getVisitorSummary(), getVisitorEvents()]);
+    summary.value = s;
+    events.value = e;
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-})
+});
 
 const eventColumns = [
-  { key: 'timestamp', label: 'Time', width: '100px' },
-  { key: 'ip_hash', label: 'IP Hash', width: '100px' },
-  { key: 'country', label: 'Country', width: '70px' },
-  { key: 'method', label: 'Method', width: '80px' },
-  { key: 'path', label: 'Path' },
-  { key: 'status_code', label: 'Status', width: '70px' },
-  { key: 'protocol', label: 'Protocol', width: '80px' },
-  { key: 'response_time_ms', label: 'Latency', width: '80px', align: 'right' as const },
-]
+  { key: "timestamp", label: "Time", width: "100px" },
+  { key: "ip_hash", label: "IP Hash", width: "100px" },
+  { key: "country", label: "Country", width: "70px" },
+  { key: "method", label: "Method", width: "80px" },
+  { key: "path", label: "Path" },
+  { key: "status_code", label: "Status", width: "70px" },
+  { key: "protocol", label: "Protocol", width: "80px" },
+  { key: "response_time_ms", label: "Latency", width: "80px", align: "right" as const },
+];
 </script>
 
 <template>
@@ -43,46 +43,52 @@ const eventColumns = [
       </div>
     </div>
 
-    <div v-if="loading" class="text-center py-12 text-slate-400">Loading...</div>
+    <div v-if="loading" class="py-12 text-center text-slate-400">Loading...</div>
 
     <template v-else-if="summary">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
         <AppCard>
           <div class="flex items-center gap-3">
-            <div class="p-2 rounded-md bg-blue-50">
+            <div class="rounded-md bg-blue-50 p-2">
               <TrendingUp class="h-4 w-4 text-blue-600" />
             </div>
             <div>
               <p class="text-xs text-slate-500">Requests (24h)</p>
-              <p class="text-lg font-semibold text-slate-900">{{ formatNumber(summary.requests_total) }}</p>
+              <p class="text-lg font-semibold text-slate-900">
+                {{ formatNumber(summary.requests_total) }}
+              </p>
             </div>
           </div>
         </AppCard>
         <AppCard>
           <div class="flex items-center gap-3">
-            <div class="p-2 rounded-md bg-green-50">
+            <div class="rounded-md bg-green-50 p-2">
               <Users class="h-4 w-4 text-green-600" />
             </div>
             <div>
               <p class="text-xs text-slate-500">Unique IPs</p>
-              <p class="text-lg font-semibold text-slate-900">{{ formatNumber(summary.unique_ips) }}</p>
+              <p class="text-lg font-semibold text-slate-900">
+                {{ formatNumber(summary.unique_ips) }}
+              </p>
             </div>
           </div>
         </AppCard>
         <AppCard>
           <div class="flex items-center gap-3">
-            <div class="p-2 rounded-md bg-red-50">
+            <div class="rounded-md bg-red-50 p-2">
               <AlertTriangle class="h-4 w-4 text-red-600" />
             </div>
             <div>
               <p class="text-xs text-slate-500">Error Rate</p>
-              <p class="text-lg font-semibold text-slate-900">{{ (summary.error_rate * 100).toFixed(2) }}%</p>
+              <p class="text-lg font-semibold text-slate-900">
+                {{ (summary.error_rate * 100).toFixed(2) }}%
+              </p>
             </div>
           </div>
         </AppCard>
         <AppCard>
           <div class="flex items-center gap-3">
-            <div class="p-2 rounded-md bg-amber-50">
+            <div class="rounded-md bg-amber-50 p-2">
               <Globe class="h-4 w-4 text-amber-600" />
             </div>
             <div>
@@ -93,7 +99,7 @@ const eventColumns = [
         </AppCard>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <AppCard title="Top Paths">
           <div class="space-y-2">
             <div
@@ -131,7 +137,15 @@ const eventColumns = [
           </template>
           <template #cell:method="{ value }">
             <AppBadge
-              :variant="value === 'GET' ? 'info' : value === 'POST' ? 'success' : value === 'DELETE' ? 'error' : 'default'"
+              :variant="
+                value === 'GET'
+                  ? 'info'
+                  : value === 'POST'
+                    ? 'success'
+                    : value === 'DELETE'
+                      ? 'error'
+                      : 'default'
+              "
               size="sm"
             >
               {{ value }}

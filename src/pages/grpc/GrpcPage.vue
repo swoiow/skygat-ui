@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AppCard from '@/components/common/AppCard.vue'
+import AppCard from "@/components/common/AppCard.vue";
 </script>
 
 <template>
@@ -9,9 +9,9 @@ import AppCard from '@/components/common/AppCard.vue'
       <p class="text-sm text-slate-500">gRPC service management</p>
     </div>
     <AppCard>
-      <div class="text-center py-12 text-slate-400">
+      <div class="py-12 text-center text-slate-400">
         <p class="text-sm">gRPC service management coming soon</p>
-        <p class="text-xs mt-1">Alpha release focuses on HTTP routing</p>
+        <p class="mt-1 text-xs">Alpha release focuses on HTTP routing</p>
       </div>
     </AppCard>
   </div>
