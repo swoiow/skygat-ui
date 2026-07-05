@@ -28,8 +28,10 @@ export const useGatewayStore = defineStore("gateway", () => {
     error.value = null;
     try {
       routes.value = await routesApi.listRoutes();
+      console.log("[GatewayStore] fetchRoutes completed:", routes.value.length, "routes");
     } catch (e) {
       error.value = e instanceof Error ? e.message : "Failed to fetch routes";
+      console.error("[GatewayStore] fetchRoutes error:", error.value);
     } finally {
       loading.value = false;
     }
@@ -40,15 +42,19 @@ export const useGatewayStore = defineStore("gateway", () => {
     error.value = null;
     try {
       upstreams.value = await upstreamsApi.listUpstreams();
+      console.log("[GatewayStore] fetchUpstreams completed:", upstreams.value.length, "upstreams");
     } catch (e) {
       error.value = e instanceof Error ? e.message : "Failed to fetch upstreams";
+      console.error("[GatewayStore] fetchUpstreams error:", error.value);
     } finally {
       loading.value = false;
     }
   }
 
   async function fetchAll() {
+    console.log("[GatewayStore] fetchAll started");
     await Promise.all([fetchRoutes(), fetchUpstreams()]);
+    console.log("[GatewayStore] fetchAll completed");
   }
 
   function getUpstreamName(id: string | undefined): string {

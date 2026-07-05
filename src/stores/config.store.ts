@@ -25,6 +25,7 @@ export const useConfigStore = defineStore("config", () => {
     loading.value = true;
     try {
       runtimeInfo.value = await runtimeApi.getRuntimeInfo();
+      console.log("[ConfigStore] fetchRuntimeInfo completed:", runtimeInfo.value);
     } finally {
       loading.value = false;
     }
@@ -32,14 +33,21 @@ export const useConfigStore = defineStore("config", () => {
 
   async function fetchVersions() {
     versions.value = await runtimeApi.getConfigVersions();
+    console.log("[ConfigStore] fetchVersions completed:", versions.value.length, "versions");
   }
 
   async function fetchPendingChanges() {
     pendingChanges.value = await runtimeApi.getPendingChanges();
+    console.log(
+      "[ConfigStore] fetchPendingChanges completed:",
+      pendingChanges.value.length,
+      "changes",
+    );
   }
 
   async function fetchRuntimeLogs() {
     runtimeLogs.value = await runtimeApi.getRuntimeLogs();
+    console.log("[ConfigStore] fetchRuntimeLogs completed:", runtimeLogs.value.length, "logs");
   }
 
   async function validate() {
@@ -81,12 +89,14 @@ export const useConfigStore = defineStore("config", () => {
   }
 
   async function fetchAll() {
+    console.log("[ConfigStore] fetchAll started");
     await Promise.all([
       fetchRuntimeInfo(),
       fetchVersions(),
       fetchPendingChanges(),
       fetchRuntimeLogs(),
     ]);
+    console.log("[ConfigStore] fetchAll completed");
   }
 
   return {
