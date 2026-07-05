@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useGatewayStore } from "@/stores/gateway.store";
-import AppCard from "@/components/common/AppCard.vue";
 import AppBadge from "@/components/common/AppBadge.vue";
 import ProtocolChips from "@/components/gateway/ProtocolChips.vue";
 import StatusBadge from "@/components/gateway/StatusBadge.vue";
@@ -33,7 +32,7 @@ const actionLabels: Record<string, string> = {
 </script>
 
 <template>
-  <div class="space-y-4">
+  <div class="animate-fade-in space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-lg font-semibold text-slate-900">URL Map</h1>
@@ -46,7 +45,7 @@ const actionLabels: Record<string, string> = {
     </div>
 
     <div class="space-y-2">
-      <AppCard v-for="group in gateway.urlMap.hosts" :key="group.host" :padding="false">
+      <div v-for="group in gateway.urlMap.hosts" :key="group.host" class="card overflow-hidden">
         <button
           class="flex w-full items-center justify-between px-4 py-3 transition-colors hover:bg-slate-50"
           @click="toggleHost(group.host)"
@@ -80,7 +79,7 @@ const actionLabels: Record<string, string> = {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              <tr v-for="route in group.routes" :key="route.route_id" class="hover:bg-slate-50">
+              <tr v-for="route in group.routes" :key="route.route_id" class="table-row">
                 <td class="px-4 py-2">
                   <span class="font-mono text-slate-900">{{ route.path }}</span>
                 </td>
@@ -134,7 +133,7 @@ const actionLabels: Record<string, string> = {
             </tbody>
           </table>
         </div>
-      </AppCard>
+      </div>
     </div>
   </div>
 </template>

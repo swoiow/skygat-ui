@@ -6,7 +6,7 @@ import { Bell, Search } from "lucide-vue-next";
   <header class="flex h-12 items-center justify-between border-b border-slate-200 bg-white px-4">
     <div class="flex items-center gap-3">
       <div class="relative">
-        <Search class="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+        <Search class="absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
           placeholder="Search routes, upstreams..."

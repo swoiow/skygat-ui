@@ -17,6 +17,7 @@ const stats = computed(() => [
     total: gateway.routes.length,
     icon: Route,
     color: "text-blue-600",
+    bgColor: "bg-blue-50",
   },
   {
     label: "Upstreams Healthy",
@@ -24,24 +25,27 @@ const stats = computed(() => [
     total: gateway.upstreams.length,
     icon: Server,
     color: "text-green-600",
+    bgColor: "bg-green-50",
   },
   {
     label: "Unhealthy Nodes",
     value: gateway.unhealthyUpstreams.length,
     icon: AlertTriangle,
     color: gateway.unhealthyUpstreams.length > 0 ? "text-red-600" : "text-slate-400",
+    bgColor: gateway.unhealthyUpstreams.length > 0 ? "bg-red-50" : "bg-slate-50",
   },
   {
     label: "Config Version",
     value: config.runtimeInfo?.config_version || "—",
     icon: Activity,
     color: "text-slate-600",
+    bgColor: "bg-slate-50",
   },
 ]);
 </script>
 
 <template>
-  <div class="space-y-4">
+  <div class="animate-fade-in space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-lg font-semibold text-slate-900">Dashboard</h1>
@@ -62,7 +66,7 @@ const stats = computed(() => [
     </div>
 
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-      <AppCard v-for="stat in stats" :key="stat.label">
+      <div v-for="stat in stats" :key="stat.label" class="stat-card">
         <div class="flex items-start justify-between">
           <div>
             <p class="mb-1 text-xs text-slate-500">{{ stat.label }}</p>
@@ -73,25 +77,27 @@ const stats = computed(() => [
               of {{ stat.total }}
             </p>
           </div>
-          <component :is="stat.icon" class="h-5 w-5" :class="stat.color" />
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg" :class="stat.bgColor">
+            <component :is="stat.icon" class="h-4 w-4" :class="stat.color" />
+          </div>
         </div>
-      </AppCard>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
       <AppCard title="Recent Routes" subtitle="Latest updated routes">
-        <div class="space-y-2">
+        <div class="space-y-1">
           <div
             v-for="route in gateway.routes.slice(0, 5)"
             :key="route.id"
-            class="flex items-center justify-between border-b border-slate-100 py-1.5 last:border-0"
+            class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
           >
             <div class="flex min-w-0 items-center gap-2">
               <span
-                class="h-1.5 w-1.5 flex-shrink-0 rounded-full"
+                class="h-2 w-2 flex-shrink-0 rounded-full"
                 :class="route.enabled ? 'bg-green-500' : 'bg-slate-300'"
               />
-              <span class="truncate text-sm text-slate-700"
+              <span class="truncate text-sm font-medium text-slate-700"
                 >{{ route.host }}{{ route.match.path }}</span
               >
             </div>
@@ -101,22 +107,22 @@ const stats = computed(() => [
       </AppCard>
 
       <AppCard title="Upstream Health" subtitle="Server status overview">
-        <div class="space-y-2">
+        <div class="space-y-1">
           <div
             v-for="upstream in gateway.upstreams"
             :key="upstream.id"
-            class="flex items-center justify-between border-b border-slate-100 py-1.5 last:border-0"
+            class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
           >
             <div class="flex min-w-0 items-center gap-2">
               <span
-                class="h-1.5 w-1.5 flex-shrink-0 rounded-full"
+                class="h-2 w-2 flex-shrink-0 rounded-full"
                 :class="
                   upstream.servers.some((s) => s.status === 'unhealthy')
                     ? 'bg-red-500'
                     : 'bg-green-500'
                 "
               />
-              <span class="truncate text-sm text-slate-700">{{ upstream.name }}</span>
+              <span class="truncate text-sm font-medium text-slate-700">{{ upstream.name }}</span>
             </div>
             <span class="ml-2 flex-shrink-0 text-xs text-slate-400">
               {{ upstream.servers.filter((s) => s.status === "healthy").length }}/{{

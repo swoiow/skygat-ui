@@ -26,7 +26,7 @@ async function handleApply() {
 <template>
   <div
     v-if="config.hasPendingChanges"
-    class="flex h-12 items-center justify-between border-t border-amber-200 bg-amber-50 px-4"
+    class="animate-slide-up flex h-12 items-center justify-between border-t border-amber-200 bg-amber-50 px-4"
   >
     <div class="flex items-center gap-2">
       <div class="h-2 w-2 animate-pulse rounded-full bg-amber-500" />

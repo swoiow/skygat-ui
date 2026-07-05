@@ -35,7 +35,7 @@ const eventColumns = [
 </script>
 
 <template>
-  <div class="space-y-4">
+  <div class="animate-fade-in space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-lg font-semibold text-slate-900">Visitors</h1>
@@ -47,9 +47,9 @@ const eventColumns = [
 
     <template v-else-if="summary">
       <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-        <AppCard>
+        <div class="stat-card">
           <div class="flex items-center gap-3">
-            <div class="rounded-md bg-blue-50 p-2">
+            <div class="rounded-lg bg-blue-50 p-2">
               <TrendingUp class="h-4 w-4 text-blue-600" />
             </div>
             <div>
@@ -59,10 +59,10 @@ const eventColumns = [
               </p>
             </div>
           </div>
-        </AppCard>
-        <AppCard>
+        </div>
+        <div class="stat-card">
           <div class="flex items-center gap-3">
-            <div class="rounded-md bg-green-50 p-2">
+            <div class="rounded-lg bg-green-50 p-2">
               <Users class="h-4 w-4 text-green-600" />
             </div>
             <div>
@@ -72,10 +72,10 @@ const eventColumns = [
               </p>
             </div>
           </div>
-        </AppCard>
-        <AppCard>
+        </div>
+        <div class="stat-card">
           <div class="flex items-center gap-3">
-            <div class="rounded-md bg-red-50 p-2">
+            <div class="rounded-lg bg-red-50 p-2">
               <AlertTriangle class="h-4 w-4 text-red-600" />
             </div>
             <div>
@@ -85,10 +85,10 @@ const eventColumns = [
               </p>
             </div>
           </div>
-        </AppCard>
-        <AppCard>
+        </div>
+        <div class="stat-card">
           <div class="flex items-center gap-3">
-            <div class="rounded-md bg-amber-50 p-2">
+            <div class="rounded-lg bg-amber-50 p-2">
               <Globe class="h-4 w-4 text-amber-600" />
             </div>
             <div>
@@ -96,16 +96,16 @@ const eventColumns = [
               <p class="text-lg font-semibold text-slate-900">{{ summary.p95_latency_ms }}ms</p>
             </div>
           </div>
-        </AppCard>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <AppCard title="Top Paths">
-          <div class="space-y-2">
+          <div class="space-y-1">
             <div
               v-for="item in summary.top_paths"
               :key="item.path"
-              class="flex items-center justify-between py-1"
+              class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
             >
               <span class="font-mono text-sm text-slate-700">{{ item.path }}</span>
               <span class="text-sm text-slate-500">{{ formatNumber(item.count) }}</span>
@@ -114,11 +114,11 @@ const eventColumns = [
         </AppCard>
 
         <AppCard title="Protocol Distribution">
-          <div class="space-y-2">
+          <div class="space-y-1">
             <div
               v-for="(count, proto) in summary.protocol_distribution"
               :key="proto"
-              class="flex items-center justify-between py-1"
+              class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
             >
               <AppBadge variant="protocol" size="md">{{ proto }}</AppBadge>
               <span class="text-sm text-slate-500">{{ formatNumber(count) }}</span>

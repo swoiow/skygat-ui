@@ -35,7 +35,7 @@ const columns = [
 </script>
 
 <template>
-  <div class="space-y-4">
+  <div class="animate-fade-in space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-lg font-semibold text-slate-900">Upstreams</h1>
@@ -48,9 +48,9 @@ const columns = [
     </div>
 
     <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-      <AppCard>
+      <div class="stat-card">
         <div class="flex items-center gap-3">
-          <div class="rounded-md bg-blue-50 p-2">
+          <div class="rounded-lg bg-blue-50 p-2">
             <Server class="h-4 w-4 text-blue-600" />
           </div>
           <div>
@@ -58,10 +58,10 @@ const columns = [
             <p class="text-lg font-semibold text-slate-900">{{ gateway.upstreams.length }}</p>
           </div>
         </div>
-      </AppCard>
-      <AppCard>
+      </div>
+      <div class="stat-card">
         <div class="flex items-center gap-3">
-          <div class="rounded-md bg-green-50 p-2">
+          <div class="rounded-lg bg-green-50 p-2">
             <Server class="h-4 w-4 text-green-600" />
           </div>
           <div>
@@ -71,10 +71,10 @@ const columns = [
             </p>
           </div>
         </div>
-      </AppCard>
-      <AppCard>
+      </div>
+      <div class="stat-card">
         <div class="flex items-center gap-3">
-          <div class="rounded-md bg-red-50 p-2">
+          <div class="rounded-lg bg-red-50 p-2">
             <Server class="h-4 w-4 text-red-600" />
           </div>
           <div>
@@ -84,7 +84,7 @@ const columns = [
             </p>
           </div>
         </div>
-      </AppCard>
+      </div>
     </div>
 
     <AppCard :padding="false">

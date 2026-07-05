@@ -13,7 +13,7 @@ const props = withDefaults(
 );
 
 const classes = computed(() => {
-  const base = "inline-flex items-center rounded text-xs font-medium";
+  const base = "inline-flex items-center gap-1 rounded-md text-xs font-medium";
   const sizes = { sm: "px-1.5 py-0.5", md: "px-2 py-0.5" };
   const variants = {
     default: "bg-slate-100 text-slate-700",

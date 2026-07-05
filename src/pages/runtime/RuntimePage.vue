@@ -10,7 +10,7 @@ const config = useConfigStore();
 </script>
 
 <template>
-  <div class="space-y-4">
+  <div class="animate-fade-in space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-lg font-semibold text-slate-900">Runtime</h1>
@@ -19,10 +19,10 @@ const config = useConfigStore();
     </div>
 
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-      <AppCard>
+      <div class="stat-card">
         <div class="flex items-center gap-3">
           <div
-            class="rounded-md p-2"
+            class="rounded-lg p-2"
             :class="config.runtimeInfo?.status === 'running' ? 'bg-green-50' : 'bg-red-50'"
           >
             <CheckCircle
@@ -33,36 +33,36 @@ const config = useConfigStore();
           </div>
           <div>
             <p class="text-xs text-slate-500">Status</p>
-            <p class="text-sm font-semibold capitalize text-slate-900">
+            <p class="text-sm font-semibold text-slate-900 capitalize">
               {{ config.runtimeInfo?.status || "unknown" }}
             </p>
           </div>
         </div>
-      </AppCard>
-      <AppCard>
+      </div>
+      <div class="stat-card">
         <div>
           <p class="text-xs text-slate-500">Version</p>
           <p class="text-sm font-semibold text-slate-900">
             {{ config.runtimeInfo?.config_version || "—" }}
           </p>
         </div>
-      </AppCard>
-      <AppCard>
+      </div>
+      <div class="stat-card">
         <div>
           <p class="text-xs text-slate-500">Uptime</p>
           <p class="text-sm font-semibold text-slate-900">
             {{ formatDuration(config.runtimeInfo?.uptime_seconds || 0) }}
           </p>
         </div>
-      </AppCard>
-      <AppCard>
+      </div>
+      <div class="stat-card">
         <div>
           <p class="text-xs text-slate-500">Nodes</p>
           <p class="text-sm font-semibold text-slate-900">
             {{ config.runtimeInfo?.active_nodes }}/{{ config.runtimeInfo?.node_count }}
           </p>
         </div>
-      </AppCard>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -73,22 +73,22 @@ const config = useConfigStore();
         >
           No pending changes
         </div>
-        <div v-else class="space-y-2">
+        <div v-else class="space-y-1">
           <div
             v-for="change in config.pendingChanges"
             :key="change.id"
-            class="flex items-center justify-between border-b border-slate-100 py-2 last:border-0"
+            class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
           >
             <div class="flex items-center gap-2">
               <span
-                class="h-1.5 w-1.5 rounded-full"
+                class="h-2 w-2 rounded-full"
                 :class="{
                   'bg-green-500': change.kind === 'create',
                   'bg-blue-500': change.kind === 'update',
                   'bg-red-500': change.kind === 'delete',
                 }"
               />
-              <span class="text-sm text-slate-700">{{ change.entity_name }}</span>
+              <span class="text-sm font-medium text-slate-700">{{ change.entity_name }}</span>
               <span class="text-xs text-slate-400">({{ change.entity_type }})</span>
             </div>
             <span class="text-xs text-slate-500">{{ change.summary }}</span>
@@ -137,11 +137,11 @@ const config = useConfigStore();
     </div>
 
     <AppCard title="Config Versions" subtitle="Configuration history">
-      <div class="space-y-2">
+      <div class="space-y-1">
         <div
           v-for="version in config.versions"
           :key="version.id"
-          class="flex items-center justify-between border-b border-slate-100 py-2 last:border-0"
+          class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
         >
           <div class="flex items-center gap-3">
             <span class="font-mono text-sm font-medium text-slate-900">{{ version.version }}</span>
@@ -164,9 +164,9 @@ const config = useConfigStore();
     <AppCard title="Runtime Logs">
       <div class="space-y-1 font-mono text-xs">
         <div v-for="log in config.runtimeLogs" :key="log.id" class="flex items-start gap-2 py-1">
-          <span class="flex-shrink-0 text-slate-400">{{
-            new Date(log.timestamp).toLocaleTimeString()
-          }}</span>
+          <span class="flex-shrink-0 text-slate-400">
+            {{ new Date(log.timestamp).toLocaleTimeString() }}
+          </span>
           <span
             class="flex-shrink-0 rounded px-1.5 py-0.5 text-xs font-medium"
             :class="{
