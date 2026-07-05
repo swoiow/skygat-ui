@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { classNames } from "@/utils/format";
 
 const props = withDefaults(
   defineProps<{
@@ -24,7 +23,7 @@ const classes = computed(() => {
     info: "bg-blue-50 text-blue-700",
     protocol: "bg-indigo-50 text-indigo-700",
   };
-  return classNames(base, sizes[props.size], variants[props.variant]);
+  return base + " " + sizes[props.size] + " " + variants[props.variant];
 });
 </script>
 

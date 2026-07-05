@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useUiStore } from "@/stores/ui.store";
 import AppButton from "./AppButton.vue";
+import AppModal from "./AppModal.vue";
 
 const ui = useUiStore();
 
