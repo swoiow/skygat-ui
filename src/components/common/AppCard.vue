@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="card" :class="{ 'p-4': padding !== false }">
+  <div class="card card-hover" :class="{ 'p-4': padding !== false }">
     <div v-if="title || $slots.header" class="mb-3 flex items-center justify-between">
       <div>
         <h3 v-if="title" class="section-title">{{ title }}</h3>

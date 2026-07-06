@@ -10,7 +10,7 @@ import ConfigApplyBar from "@/components/runtime/ConfigApplyBar.vue";
     <SidebarNav />
     <div class="flex flex-1 flex-col overflow-hidden">
       <Topbar />
-      <main class="flex-1 overflow-y-auto p-4" style="min-height: 0">
+      <main class="min-h-0 flex-1 overflow-y-auto p-4">
         <router-view />
       </main>
       <ConfigApplyBar />

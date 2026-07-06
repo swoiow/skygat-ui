@@ -18,7 +18,7 @@ const emit = defineEmits<{
       <div v-if="open" class="fixed inset-0 z-50 flex justify-end">
         <div class="absolute inset-0 bg-black/20" @click="emit('close')" />
         <div
-          class="relative flex h-full flex-col overflow-hidden bg-white shadow-xl"
+          class="drawer-panel relative flex h-full flex-col overflow-hidden"
           :style="{ width: width || '500px' }"
         >
           <div

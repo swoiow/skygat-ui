@@ -66,18 +66,16 @@ const stats = computed(() => [
     </div>
 
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-      <div v-for="stat in stats" :key="stat.label" class="stat-card">
+      <div v-for="stat in stats" :key="stat.label" class="stat-card card-hover">
         <div class="flex items-start justify-between">
           <div>
-            <p class="mb-1 text-xs text-slate-500">{{ stat.label }}</p>
-            <p class="text-xl font-semibold text-slate-900">
+            <p class="stat-card-label">{{ stat.label }}</p>
+            <p class="text-lg font-semibold text-slate-900">
               {{ typeof stat.value === "number" ? formatNumber(stat.value) : stat.value }}
             </p>
-            <p v-if="stat.total !== undefined" class="mt-0.5 text-xs text-slate-400">
-              of {{ stat.total }}
-            </p>
+            <p v-if="stat.total !== undefined" class="stat-card-total">of {{ stat.total }}</p>
           </div>
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg" :class="stat.bgColor">
+          <div class="stat-card-icon" :class="stat.bgColor">
             <component :is="stat.icon" class="h-4 w-4" :class="stat.color" />
           </div>
         </div>
@@ -90,13 +88,10 @@ const stats = computed(() => [
           <div
             v-for="route in gateway.routes.slice(0, 5)"
             :key="route.id"
-            class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
+            class="list-row flex items-center justify-between"
           >
             <div class="flex min-w-0 items-center gap-2">
-              <span
-                class="h-2 w-2 flex-shrink-0 rounded-full"
-                :class="route.enabled ? 'bg-green-500' : 'bg-slate-300'"
-              />
+              <span class="status-dot" :class="route.enabled ? 'bg-green-500' : 'bg-slate-300'" />
               <span class="truncate text-sm font-medium text-slate-700"
                 >{{ route.host }}{{ route.match.path }}</span
               >
@@ -111,11 +106,11 @@ const stats = computed(() => [
           <div
             v-for="upstream in gateway.upstreams"
             :key="upstream.id"
-            class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
+            class="list-row flex items-center justify-between"
           >
             <div class="flex min-w-0 items-center gap-2">
               <span
-                class="h-2 w-2 flex-shrink-0 rounded-full"
+                class="status-dot"
                 :class="
                   upstream.servers.some((s) => s.status === 'unhealthy')
                     ? 'bg-red-500'

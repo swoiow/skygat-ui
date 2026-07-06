@@ -24,7 +24,7 @@ const sizeClasses = {
     <Transition name="modal">
       <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/30" @click="emit('close')" />
-        <div :class="['relative w-full rounded-lg bg-white shadow-xl', sizeClasses[size || 'md']]">
+        <div :class="['modal-panel relative w-full rounded-lg', sizeClasses[size || 'md']]">
           <div
             v-if="title || $slots.header"
             class="flex items-center justify-between border-b border-slate-200 px-4 py-3"

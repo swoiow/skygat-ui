@@ -87,7 +87,11 @@ const actionLabels: Record<string, string> = {
     </div>
 
     <div class="space-y-2">
-      <div v-for="group in gateway.urlMap.hosts" :key="group.host" class="card overflow-hidden">
+      <div
+        v-for="group in gateway.urlMap.hosts"
+        :key="group.host"
+        class="card card-hover overflow-hidden"
+      >
         <button
           class="flex w-full items-center justify-between px-4 py-3 transition-colors hover:bg-slate-50"
           @click="toggleHost(group.host)"

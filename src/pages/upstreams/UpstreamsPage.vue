@@ -90,37 +90,37 @@ function handleDelete() {
     </div>
 
     <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
-          <div class="rounded-lg bg-blue-50 p-2">
+          <div class="stat-card-icon bg-blue-50">
             <Server class="h-4 w-4 text-blue-600" />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Total Upstreams</p>
+            <p class="stat-card-label">Total Upstreams</p>
             <p class="text-lg font-semibold text-slate-900">{{ gateway.upstreams.length }}</p>
           </div>
         </div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
-          <div class="rounded-lg bg-green-50 p-2">
+          <div class="stat-card-icon bg-green-50">
             <Server class="h-4 w-4 text-green-600" />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Healthy</p>
+            <p class="stat-card-label">Healthy</p>
             <p class="text-lg font-semibold text-slate-900">
               {{ gateway.healthyUpstreams.length }}
             </p>
           </div>
         </div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
-          <div class="rounded-lg bg-red-50 p-2">
+          <div class="stat-card-icon bg-red-50">
             <Server class="h-4 w-4 text-red-600" />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Unhealthy</p>
+            <p class="stat-card-label">Unhealthy</p>
             <p class="text-lg font-semibold text-slate-900">
               {{ gateway.unhealthyUpstreams.length }}
             </p>
@@ -157,7 +157,7 @@ function handleDelete() {
       </AppTable>
     </AppCard>
 
-    <div v-for="upstream in gateway.upstreams" :key="upstream.id" class="card p-4">
+    <div v-for="upstream in gateway.upstreams" :key="upstream.id" class="card card-hover p-4">
       <div class="mb-3 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <h3 class="text-sm font-semibold text-slate-900">{{ upstream.name }}</h3>

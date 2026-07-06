@@ -142,18 +142,29 @@
 
   .card {
     border-radius: 0.75rem;
-    border: 1px solid var(--color-slate-200);
-    background-color: white;
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    border: 1px solid rgb(226 232 240 / 0.8);
+    background: linear-gradient(180deg, white 0%, rgb(248 250 252 / 0.4) 100%);
+    box-shadow:
+      0 1px 2px 0 rgb(0 0 0 / 0.04),
+      0 1px 3px -1px rgb(0 0 0 / 0.06),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.9);
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .card-hover {
-    transition: all 0.2s;
+    cursor: pointer;
   }
 
   .card-hover:hover {
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0.08),
+      0 2px 4px -2px rgb(0 0 0 / 0.06),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.9);
     border-color: var(--color-slate-300);
+    transform: translateY(-1px);
   }
 
   .badge {
@@ -167,12 +178,58 @@
   }
 
   .stat-card {
-    padding: 1rem;
-    transition: all 0.2s;
+    padding: 1.125rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(226 232 240 / 0.7);
+    background: linear-gradient(180deg, white 0%, rgb(248 250 252 / 0.3) 100%);
+    box-shadow:
+      0 1px 2px 0 rgb(0 0 0 / 0.04),
+      0 1px 3px -1px rgb(0 0 0 / 0.05),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.95);
+    transition:
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
   }
 
   .stat-card:hover {
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    box-shadow:
+      0 6px 12px -3px rgb(0 0 0 / 0.1),
+      0 3px 6px -4px rgb(0 0 0 / 0.06),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.95);
+    border-color: rgb(203 213 225 / 0.9);
+    transform: translateY(-2px);
+  }
+
+  .stat-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    flex-shrink: 0;
+  }
+
+  .stat-card-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-slate-900);
+    letter-spacing: -0.01em;
+  }
+
+  .stat-card-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-slate-500);
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-card-total {
+    font-size: 0.75rem;
+    color: var(--color-slate-400);
+    margin-top: 0.125rem;
   }
 
   .nav-item {
@@ -215,6 +272,64 @@
   .divider {
     border-top: 1px solid var(--color-slate-100);
     margin: 0.75rem 0;
+  }
+
+  .drawer-panel {
+    background-color: white;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .modal-panel {
+    background-color: white;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .table-header {
+    border-bottom: 1px solid var(--color-slate-200);
+    background-color: var(--color-slate-50);
+  }
+
+  .table-header-cell {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .list-row {
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    transition: background-color 0.15s;
+  }
+
+  .list-row:hover {
+    background-color: var(--color-slate-50);
+  }
+
+  .status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .inline-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-slate-50);
+    padding: 0.25rem 0.5rem;
+  }
+
+  .min-h-0 {
+    min-height: 0;
   }
 }
 

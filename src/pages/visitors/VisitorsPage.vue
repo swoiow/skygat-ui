@@ -47,52 +47,52 @@ const eventColumns = [
 
     <template v-else-if="summary">
       <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-        <div class="stat-card">
+        <div class="stat-card card-hover">
           <div class="flex items-center gap-3">
-            <div class="rounded-lg bg-blue-50 p-2">
+            <div class="stat-card-icon bg-blue-50">
               <TrendingUp class="h-4 w-4 text-blue-600" />
             </div>
             <div>
-              <p class="text-xs text-slate-500">Requests (24h)</p>
+              <p class="stat-card-label">Requests (24h)</p>
               <p class="text-lg font-semibold text-slate-900">
                 {{ formatNumber(summary.requests_total) }}
               </p>
             </div>
           </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card card-hover">
           <div class="flex items-center gap-3">
-            <div class="rounded-lg bg-green-50 p-2">
+            <div class="stat-card-icon bg-green-50">
               <Users class="h-4 w-4 text-green-600" />
             </div>
             <div>
-              <p class="text-xs text-slate-500">Unique IPs</p>
+              <p class="stat-card-label">Unique IPs</p>
               <p class="text-lg font-semibold text-slate-900">
                 {{ formatNumber(summary.unique_ips) }}
               </p>
             </div>
           </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card card-hover">
           <div class="flex items-center gap-3">
-            <div class="rounded-lg bg-red-50 p-2">
+            <div class="stat-card-icon bg-red-50">
               <AlertTriangle class="h-4 w-4 text-red-600" />
             </div>
             <div>
-              <p class="text-xs text-slate-500">Error Rate</p>
+              <p class="stat-card-label">Error Rate</p>
               <p class="text-lg font-semibold text-slate-900">
                 {{ (summary.error_rate * 100).toFixed(2) }}%
               </p>
             </div>
           </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card card-hover">
           <div class="flex items-center gap-3">
-            <div class="rounded-lg bg-amber-50 p-2">
+            <div class="stat-card-icon bg-amber-50">
               <Globe class="h-4 w-4 text-amber-600" />
             </div>
             <div>
-              <p class="text-xs text-slate-500">P95 Latency</p>
+              <p class="stat-card-label">P95 Latency</p>
               <p class="text-lg font-semibold text-slate-900">{{ summary.p95_latency_ms }}ms</p>
             </div>
           </div>
@@ -105,7 +105,7 @@ const eventColumns = [
             <div
               v-for="item in summary.top_paths"
               :key="item.path"
-              class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
+              class="list-row flex items-center justify-between"
             >
               <span class="font-mono text-sm text-slate-700">{{ item.path }}</span>
               <span class="text-sm text-slate-500">{{ formatNumber(item.count) }}</span>
@@ -118,7 +118,7 @@ const eventColumns = [
             <div
               v-for="(count, proto) in summary.protocol_distribution"
               :key="proto"
-              class="flex items-center justify-between rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
+              class="list-row flex items-center justify-between"
             >
               <AppBadge variant="protocol" size="md">{{ proto }}</AppBadge>
               <span class="text-sm text-slate-500">{{ formatNumber(count) }}</span>

@@ -29,10 +29,10 @@ const config = useConfigStore();
     </div>
 
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
           <div
-            class="flex h-9 w-9 items-center justify-center rounded-lg"
+            class="stat-card-icon"
             :class="config.runtimeInfo?.status === 'running' ? 'bg-green-50' : 'bg-red-50'"
           >
             <Activity
@@ -41,47 +41,47 @@ const config = useConfigStore();
             />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Status</p>
-            <p class="text-sm font-semibold text-slate-900 capitalize">
+            <p class="stat-card-label">Status</p>
+            <p class="text-lg font-semibold text-slate-900 capitalize">
               {{ config.runtimeInfo?.status || "unknown" }}
             </p>
           </div>
         </div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50">
+          <div class="stat-card-icon bg-blue-50">
             <Tag class="h-4 w-4 text-blue-600" />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Version</p>
-            <p class="text-sm font-semibold text-slate-900">
+            <p class="stat-card-label">Version</p>
+            <p class="text-base font-semibold text-slate-900">
               {{ config.runtimeInfo?.config_version || "—" }}
             </p>
           </div>
         </div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50">
+          <div class="stat-card-icon bg-amber-50">
             <Clock class="h-4 w-4 text-amber-600" />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Uptime</p>
-            <p class="text-sm font-semibold text-slate-900">
+            <p class="stat-card-label">Uptime</p>
+            <p class="text-base font-semibold text-slate-900">
               {{ formatDuration(config.runtimeInfo?.uptime_seconds || 0) }}
             </p>
           </div>
         </div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card card-hover">
         <div class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50">
+          <div class="stat-card-icon bg-purple-50">
             <Server class="h-4 w-4 text-purple-600" />
           </div>
           <div>
-            <p class="text-xs text-slate-500">Nodes</p>
-            <p class="text-sm font-semibold text-slate-900">
+            <p class="stat-card-label">Nodes</p>
+            <p class="text-base font-semibold text-slate-900">
               {{ config.runtimeInfo?.active_nodes }}/{{ config.runtimeInfo?.node_count }}
             </p>
           </div>
@@ -211,7 +211,7 @@ const config = useConfigStore();
           <div
             v-for="log in config.runtimeLogs"
             :key="log.id"
-            class="flex items-start gap-2 rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
+            class="list-row flex items-start gap-2"
           >
             <span class="w-16 flex-shrink-0 font-mono text-xs text-slate-400">
               {{ new Date(log.timestamp).toLocaleTimeString() }}
