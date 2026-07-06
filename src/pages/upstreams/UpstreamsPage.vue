@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { ref, computed } from "vue";
 import { useGatewayStore } from "@/stores/gateway.store";
 import AppCard from "@/components/common/AppCard.vue";
 import AppBadge from "@/components/common/AppBadge.vue";
 import StatusBadge from "@/components/gateway/StatusBadge.vue";
 import AppButton from "@/components/common/AppButton.vue";
 import AppTable from "@/components/common/AppTable.vue";
+import UpstreamEditorDrawer from "@/components/gateway/UpstreamEditorDrawer.vue";
+import ConfirmDialog from "@/components/common/ConfirmDialog.vue";
+import type { Upstream } from "@/schema";
 import { Plus, Server, Trash2, Edit2 } from "lucide-vue-next";
 
 const gateway = useGatewayStore();
+
+const upstreamDrawerOpen = ref(false);
+const editingUpstream = ref<Upstream | null>(null);
+const deleteConfirmOpen = ref(false);
+const deletingUpstream = ref<Upstream | null>(null);
 
 const tableData = computed(() =>
   gateway.upstreams.map((u) => ({
@@ -32,6 +40,40 @@ const columns = [
   { key: "used_by", label: "Used By", align: "center" as const, width: "80px" },
   { key: "updated_at", label: "Updated", width: "100px" },
 ];
+
+function openAddUpstream() {
+  editingUpstream.value = null;
+  upstreamDrawerOpen.value = true;
+}
+
+function openEditUpstream(upstream: Upstream) {
+  editingUpstream.value = upstream;
+  upstreamDrawerOpen.value = true;
+}
+
+function handleUpstreamSaved(upstream: Upstream) {
+  gateway.saveUpstream(upstream);
+  upstreamDrawerOpen.value = false;
+  editingUpstream.value = null;
+}
+
+function handleUpstreamDrawerClose() {
+  upstreamDrawerOpen.value = false;
+  editingUpstream.value = null;
+}
+
+function confirmDelete(upstream: Upstream) {
+  deletingUpstream.value = upstream;
+  deleteConfirmOpen.value = true;
+}
+
+function handleDelete() {
+  if (deletingUpstream.value) {
+    gateway.deleteUpstream(deletingUpstream.value.id);
+  }
+  deleteConfirmOpen.value = false;
+  deletingUpstream.value = null;
+}
 </script>
 
 <template>
@@ -41,7 +83,7 @@ const columns = [
         <h1 class="text-lg font-semibold text-slate-900">Upstreams</h1>
         <p class="text-sm text-slate-500">Manage backend server pools</p>
       </div>
-      <AppButton variant="primary" size="sm">
+      <AppButton variant="primary" size="sm" @click="openAddUpstream">
         <Plus class="h-3.5 w-3.5" />
         Add Upstream
       </AppButton>
@@ -123,10 +165,10 @@ const columns = [
           <AppBadge variant="default" size="sm">{{ upstream.strategy }}</AppBadge>
         </div>
         <div class="flex items-center gap-1">
-          <AppButton variant="ghost" size="sm" :icon="true">
+          <AppButton variant="ghost" size="sm" :icon="true" @click="openEditUpstream(upstream)">
             <Edit2 class="h-3.5 w-3.5" />
           </AppButton>
-          <AppButton variant="ghost" size="sm" :icon="true">
+          <AppButton variant="ghost" size="sm" :icon="true" @click="confirmDelete(upstream)">
             <Trash2 class="h-3.5 w-3.5" />
           </AppButton>
         </div>
@@ -179,5 +221,22 @@ const columns = [
         </div>
       </div>
     </div>
+
+    <UpstreamEditorDrawer
+      :open="upstreamDrawerOpen"
+      :upstream="editingUpstream"
+      @close="handleUpstreamDrawerClose"
+      @saved="handleUpstreamSaved"
+    />
+
+    <ConfirmDialog
+      :open="deleteConfirmOpen"
+      title="Delete Upstream"
+      :message="`Are you sure you want to delete upstream '${deletingUpstream?.name}'? This action cannot be undone.`"
+      confirm-text="Delete"
+      confirm-variant="danger"
+      @confirm="handleDelete"
+      @cancel="deleteConfirmOpen = false"
+    />
   </div>
 </template>

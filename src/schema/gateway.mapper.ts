@@ -86,8 +86,8 @@ export function upstreamDtoToModel(dto: UpstreamDto): Upstream {
     health_check: dto.health_check
       ? {
           type: dto.health_check.type as NonNullable<Upstream["health_check"]>["type"],
-          interval_seconds: dto.health_check.interval_seconds,
-          timeout_seconds: dto.health_check.timeout_seconds,
+          interval_seconds: dto.health_check.interval_seconds!,
+          timeout_seconds: dto.health_check.timeout_seconds!,
           path: dto.health_check.path,
           expected_status: dto.health_check.expected_status,
         }

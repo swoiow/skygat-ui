@@ -23,8 +23,8 @@ export type ServerStatus = z.infer<typeof ServerStatusSchema>;
 
 export const HealthCheckSchema = z.object({
   type: HealthCheckTypeSchema,
-  interval_seconds: z.number().int().optional(),
-  timeout_seconds: z.number().int().optional(),
+  interval_seconds: z.number().int(),
+  timeout_seconds: z.number().int(),
   healthy_threshold: z.number().int().optional(),
   unhealthy_threshold: z.number().int().optional(),
   path: z.string().optional(),

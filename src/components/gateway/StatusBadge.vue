@@ -4,14 +4,7 @@ import AppBadge from "@/components/common/AppBadge.vue";
 
 const props = defineProps<{
   status:
-    | "enabled"
-    | "disabled"
-    | "healthy"
-    | "unhealthy"
-    | "unknown"
-    | "running"
-    | "stopped"
-    | "error";
+    "enabled" | "disabled" | "healthy" | "unhealthy" | "unknown" | "running" | "stopped" | "error";
 }>();
 
 const config = computed(() => {

@@ -31,7 +31,7 @@ export const useGatewayStore = defineStore("gateway", () => {
       console.log("[GatewayStore] fetchRoutes completed:", routes.value.length, "routes");
     } catch (e) {
       error.value = e instanceof Error ? e.message : "Failed to fetch routes";
-      console.error("[GatewayStore] fetchRoutes error:", error.value);
+      console.error("[GatewayStore] fetchRoutes error:", e);
     } finally {
       loading.value = false;
     }
@@ -45,16 +45,42 @@ export const useGatewayStore = defineStore("gateway", () => {
       console.log("[GatewayStore] fetchUpstreams completed:", upstreams.value.length, "upstreams");
     } catch (e) {
       error.value = e instanceof Error ? e.message : "Failed to fetch upstreams";
-      console.error("[GatewayStore] fetchUpstreams error:", error.value);
+      console.error("[GatewayStore] fetchUpstreams error:", e);
     } finally {
       loading.value = false;
     }
   }
 
   async function fetchAll() {
-    console.log("[GatewayStore] fetchAll started");
     await Promise.all([fetchRoutes(), fetchUpstreams()]);
-    console.log("[GatewayStore] fetchAll completed");
+  }
+
+  async function saveRoute(route: GatewayRoute) {
+    const existing = routes.value.find((r) => r.id === route.id);
+    if (existing) {
+      Object.assign(existing, route, { updated_at: new Date().toISOString() });
+    } else {
+      routes.value.push(route);
+    }
+  }
+
+  async function deleteRoute(id: string) {
+    const idx = routes.value.findIndex((r) => r.id === id);
+    if (idx >= 0) routes.value.splice(idx, 1);
+  }
+
+  async function saveUpstream(upstream: Upstream) {
+    const existing = upstreams.value.find((u) => u.id === upstream.id);
+    if (existing) {
+      Object.assign(existing, upstream, { updated_at: new Date().toISOString() });
+    } else {
+      upstreams.value.push(upstream);
+    }
+  }
+
+  async function deleteUpstream(id: string) {
+    const idx = upstreams.value.findIndex((u) => u.id === id);
+    if (idx >= 0) upstreams.value.splice(idx, 1);
   }
 
   function getUpstreamName(id: string | undefined): string {
@@ -75,6 +101,10 @@ export const useGatewayStore = defineStore("gateway", () => {
     fetchRoutes,
     fetchUpstreams,
     fetchAll,
+    saveRoute,
+    deleteRoute,
+    saveUpstream,
+    deleteUpstream,
     getUpstreamName,
   };
 });
