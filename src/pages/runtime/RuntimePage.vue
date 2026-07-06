@@ -211,23 +211,23 @@ const config = useConfigStore();
           <div
             v-for="log in config.runtimeLogs"
             :key="log.id"
-            class="list-row flex items-start gap-2"
+            class="card-row flex items-start gap-2"
           >
-            <span class="w-16 flex-shrink-0 font-mono text-xs text-slate-400">
+            <span class="w-16 flex-shrink-0 font-mono text-xs text-slate-500">
               {{ new Date(log.timestamp).toLocaleTimeString() }}
             </span>
             <span
-              class="flex-shrink-0 rounded px-1.5 py-0.5 text-xs font-medium"
+              class="flex-shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold tracking-wide uppercase"
               :class="{
-                'bg-blue-50 text-blue-700': log.level === 'info',
-                'bg-amber-50 text-amber-700': log.level === 'warn',
-                'bg-red-50 text-red-700': log.level === 'error',
+                'bg-blue-50 text-blue-600': log.level === 'info',
+                'bg-amber-50 text-amber-600': log.level === 'warn',
+                'bg-red-50 text-red-600': log.level === 'error',
               }"
             >
               {{ log.level }}
             </span>
-            <span class="flex-1 text-sm text-slate-700">{{ log.message }}</span>
-            <span v-if="log.source" class="flex-shrink-0 text-xs text-slate-400">
+            <span class="flex-1 text-sm text-slate-800">{{ log.message }}</span>
+            <span v-if="log.source" class="flex-shrink-0 text-xs font-medium text-slate-500">
               {{ log.source }}
             </span>
           </div>
